@@ -3,334 +3,536 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Control de Finanzas Personales</title>
+    <title>SISTEMA DE ENTRENAMIENTO - SOLO LEVELING</title>
     <style>
         :root {
-            --bg-primary: #0f172a;
-            --bg-card: #1e293b;
-            --text-main: #f8fafc;
-            --text-muted: #94a3b8;
-            --accent-green: #10b981;
-            --accent-red: #ef4444;
-            --accent-blue: #3b82f6;
-            --border: #334155;
+            --bg-color: #050b14;
+            --panel-bg: rgba(10, 25, 47, 0.85);
+            --system-cyan: #00f3ff;
+            --system-blue: #0066ff;
+            --system-text: #e0f7fa;
+            --penalty-red: #ff3333;
         }
 
         * {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
         }
 
         body {
-            background-color: var(--bg-primary);
-            color: var(--text-main);
-            padding: 20px;
+            background-color: var(--bg-color);
+            color: var(--system-text);
+            min-height: 100vh;
             display: flex;
             justify-content: center;
+            align-items: center;
+            padding: 20px;
+            overflow-x: hidden;
+            background-image: radial-gradient(circle at center, #0a192f 0%, #050b14 100%);
         }
 
-        .app-container {
+        /* Contenedor Principal del Sistema */
+        .system-window {
             width: 100%;
-            max-width: 800px;
+            max-width: 650px;
+            background: var(--panel-bg);
+            border: 2px solid var(--system-cyan);
+            border-radius: 4px;
+            box-shadow: 0 0 20px rgba(0, 243, 255, 0.2), inset 0 0 15px rgba(0, 243, 255, 0.1);
+            padding: 25px;
+            position: relative;
         }
 
-        header {
-            margin-bottom: 30px;
+        /* Efecto de líneas de escaneo estilo holograma */
+        .system-window::before {
+            content: " ";
+            display: block;
+            position: absolute;
+            top: 0; left: 0; bottom: 0; right: 0;
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 243, 255, 0.05) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.03), rgba(0, 255, 0, 0.01), rgba(0, 0, 255, 0.03));
+            z-index: 2;
+            background-size: 100% 4px, 6px 100%;
+            pointer-events: none;
+        }
+
+        /* Encabezado */
+        .system-header {
+            border-bottom: 2px dashed var(--system-cyan);
+            padding-bottom: 15px;
+            margin-bottom: 20px;
             text-align: center;
         }
 
-        header h1 {
-            font-size: 2rem;
-            color: var(--text-main);
-        }
-
-        /* Dashboard de Balance */
-        .dashboard {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 20px;
-            margin-bottom: 30px;
-        }
-
-        .card {
-            background-color: var(--bg-card);
-            padding: 20px;
-            border-radius: 12px;
-            border: 1px solid var(--border);
-            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
-        }
-
-        .card h3 {
-            font-size: 0.9rem;
-            color: var(--text-muted);
-            text-transform: uppercase;
-            margin-bottom: 10px;
-        }
-
-        .card .amount {
+        .system-title {
             font-size: 1.8rem;
-            font-weight: bold;
+            letter-spacing: 4px;
+            color: var(--system-cyan);
+            text-shadow: 0 0 10px rgba(0, 243, 255, 0.6);
+            font-weight: 800;
         }
 
-        .amount.balance { color: var(--accent-blue); }
-        .amount.income { color: var(--accent-green); }
-        .amount.expense { color: var(--accent-red); }
-
-        /* Formulario y Listas */
-        .main-content {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 20px;
-        }
-
-        form {
+        .player-status {
             display: flex;
-            flex-direction: column;
-            gap: 15px;
+            justify-content: space-between;
+            margin-top: 10px;
+            font-size: 1.1rem;
+            letter-spacing: 1px;
         }
 
-        .form-group {
+        /* Sección de Misiones */
+        .quest-section {
+            margin-bottom: 25px;
+        }
+
+        .quest-title {
+            color: #fff;
+            font-size: 1.2rem;
+            margin-bottom: 15px;
             display: flex;
-            flex-direction: column;
-            gap: 5px;
+            justify-content: space-between;
+            border-left: 4px solid var(--system-cyan);
+            padding-left: 10px;
         }
 
-        label {
-            font-size: 0.85rem;
-            color: var(--text-muted);
+        .quest-item {
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(0, 243, 255, 0.3);
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: all 0.3s ease;
         }
 
-        input, select {
-            background-color: var(--bg-primary);
-            border: 1px solid var(--border);
-            color: var(--text-main);
-            padding: 10px;
-            border-radius: 6px;
-            font-size: 1rem;
-            outline: none;
+        .quest-item:hover {
+            border-color: var(--system-cyan);
+            background: rgba(0, 243, 255, 0.05);
         }
 
-        input:focus, select:focus {
-            border-color: var(--accent-blue);
+        .quest-info {
+            flex-grow: 1;
+            margin-right: 15px;
         }
 
-        button {
-            background-color: var(--accent-blue);
-            color: white;
-            border: none;
-            padding: 12px;
-            border-radius: 6px;
-            font-size: 1rem;
+        .quest-name {
             font-weight: bold;
+            font-size: 1.05rem;
+            margin-bottom: 5px;
+        }
+
+        /* Barra de Progreso */
+        .progress-container {
+            width: 100%;
+            background: #112240;
+            height: 10px;
+            border-radius: 5px;
+            overflow: hidden;
+            margin-top: 5px;
+            border: 1px solid rgba(0, 243, 255, 0.2);
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--system-blue), var(--system-cyan));
+            width: 0%;
+            transition: width 0.4s ease;
+            box-shadow: 0 0 8px var(--system-cyan);
+        }
+
+        /* Botones de Control */
+        .btn-count {
+            background: transparent;
+            border: 1px solid var(--system-cyan);
+            color: var(--system-cyan);
+            padding: 6px 12px;
             cursor: pointer;
-            transition: background 0.2s;
+            font-weight: bold;
+            border-radius: 3px;
+            transition: all 0.2s;
         }
 
-        button:hover {
-            background-color: #2563eb;
+        .btn-count:hover {
+            background: var(--system-cyan);
+            color: #000;
+            box-shadow: 0 0 10px var(--system-cyan);
         }
 
-        /* Historial de Transacciones */
-        .history {
-            max-height: 400px;
-            overflow-y: auto;
+        /* Sección de Estadísticas (Stats) */
+        .stats-section {
+            border-top: 1px solid rgba(0, 243, 255, 0.2);
+            padding-top: 20px;
         }
 
-        .transaction-list {
-            list-style: none;
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-top: 10px;
         }
 
-        .transaction-item {
-            background-color: var(--bg-card);
-            padding: 12px 15px;
-            border-radius: 8px;
+        .stat-box {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 12px;
+            border-radius: 4px;
+            border-left: 3px solid var(--system-blue);
             display: flex;
             justify-content: space-between;
             align-items: center;
-            border-left: 5px solid transparent;
         }
 
-        .transaction-item.ingreso { border-left-color: var(--accent-green); }
-        .transaction-item.gasto { border-left-color: var(--accent-red); }
+        .stat-value-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
 
-        .trans-info p { font-weight: 500; }
-        .trans-info span { font-size: 0.8rem; color: var(--text-muted); }
-        
-        .trans-amount { font-weight: bold; }
-        .delete-btn {
-            background: transparent;
-            color: var(--text-muted);
+        .btn-plus {
+            background: var(--system-cyan);
             border: none;
+            color: #000;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            font-weight: bold;
             cursor: pointer;
-            padding: 0 5px;
-            font-size: 1.1rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 0.8rem;
+            visibility: hidden; /* Se activa si hay puntos disponibles */
         }
-        .delete-btn:hover { color: var(--accent-red); }
+
+        .points-available {
+            color: #ffb703;
+            text-shadow: 0 0 5px #ffb703;
+            margin-bottom: 10px;
+            font-weight: bold;
+            font-size: 0.95rem;
+        }
+
+        /* Alertas de Penalización y Éxito */
+        .notification {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%) translateY(-50px);
+            opacity: 0;
+            padding: 15px 30px;
+            border-radius: 4px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            z-index: 10;
+            transition: all 0.5s ease;
+            text-align: center;
+            box-shadow: 0 0 20px rgba(0,0,0,0.6);
+        }
+
+        .notification.active {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+
+        .notif-success {
+            background: var(--panel-bg);
+            border: 2px solid var(--system-cyan);
+            color: var(--system-cyan);
+        }
+
+        .notif-danger {
+            background: #2a0808;
+            border: 2px solid var(--penalty-red);
+            color: var(--penalty-red);
+            text-shadow: 0 0 10px var(--penalty-red);
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 0.9; }
+            50% { opacity: 0.6; }
+            100% { opacity: 0.9; }
+        }
+
+        /* Botón de Reset Diario simulation */
+        .dev-controls {
+            margin-top: 25px;
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .btn-dev {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #aaa;
+            padding: 5px 10px;
+            font-size: 0.8rem;
+            cursor: pointer;
+            border-radius: 3px;
+            flex-grow: 1;
+        }
+        .btn-dev:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: #fff;
+        }
     </style>
 </head>
 <body>
 
-    <div class="app-container">
-        <header>
-            <h1>Finanzas Personales</h1>
-        </header>
+    <div id="system-notification" class="notification"></div>
 
-        <!-- Resumen de Saldos -->
-        <div class="dashboard">
-            <div class="card">
-                <h3>Saldo Disponible</h3>
-                <div class="amount balance" id="total-balance">$0.00</div>
-            </div>
-            <div class="card">
-                <h3>Total Ingresos</h3>
-                <div class="amount income" id="total-income">$0.00</div>
-            </div>
-            <div class="card">
-                <h3>Total Gastos</h3>
-                <div class="amount expense" id="total-expense">$0.00</div>
+    <div class="system-window">
+        <div class="system-header">
+            <div class="system-title">MISIÓN DIARIA: PREPARARSE PARA VOLVERSE FUERTE</div>
+            <div class="player-status">
+                <div>JUGADOR: <span style="color: #fff;" id="player-name">JOSÉ</span></div>
+                <div>NIVEL: <span var(--system-cyan) style="color: var(--system-cyan); font-weight: bold;" id="player-level">1</span></div>
             </div>
         </div>
 
-        <div class="main-content">
-            <!-- Formulario de Registro -->
-            <div class="card">
-                <h3>Nueva Transacción</h3>
-                <form id="finance-form">
-                    <div class="form-group">
-                        <label for="description">Descripción</label>
-                        <input type="text" id="description" placeholder="Ej. Supermercado, Pago Trabajo..." required>
-                    </div>
-                    <div class="form-group">
-                        <label for="amount">Monto ($)</label>
-                        <input type="number" id="amount" step="0.01" placeholder="0.00" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="type">Tipo</label>
-                        <select id="type">
-                            <option value="ingreso">Ingreso (+)</option>
-                            <option value="gasto">Gasto (-)</option>
-                        </select>
-                    </div>
-                    <button type="submit">Agregar Registro</button>
-                </form>
+        <div class="quest-section">
+            <div class="quest-title">
+                <span>OBJETIVOS DIARIOS</span>
+                <span id="quest-status-text" style="color: #ffb703; font-size: 0.9rem;">EN PROGRESO</span>
             </div>
 
-            <!-- Historial -->
-            <div class="card history">
-                <h3>Historial de Movimientos</h3>
-                <ul class="transaction-list" id="transaction-list">
-                    <!-- Se llena dinámicamente -->
-                </ul>
+            <div class="quest-item">
+                <div class="quest-info">
+                    <div class="quest-name">Flexiones de Pecho (Push-ups)</div>
+                    <div style="font-size: 0.85rem; color: #aaa;"><span id="count-pushups">0</span> / 100 Reps</div>
+                    <div class="progress-container">
+                        <div class="progress-bar" id="bar-pushups"></div>
+                    </div>
+                </div>
+                <button class="btn-count" onclick="increment('pushups', 10)">+10</button>
             </div>
+
+            <div class="quest-item">
+                <div class="quest-info">
+                    <div class="quest-name">Abdominales (Sit-ups)</div>
+                    <div style="font-size: 0.85rem; color: #aaa;"><span id="count-situps">0</span> / 100 Reps</div>
+                    <div class="progress-container">
+                        <div class="progress-bar" id="bar-situps"></div>
+                    </div>
+                </div>
+                <button class="btn-count" onclick="increment('situps', 10)">+10</button>
+            </div>
+
+            <div class="quest-item">
+                <div class="quest-info">
+                    <div class="quest-name">Sentadillas (Squats)</div>
+                    <div style="font-size: 0.85rem; color: #aaa;"><span id="count-squats">0</span> / 100 Reps</div>
+                    <div class="progress-container">
+                        <div class="progress-bar" id="bar-squats"></div>
+                    </div>
+                </div>
+                <button class="btn-count" onclick="increment('squats', 10)">+10</button>
+            </div>
+
+            <div class="quest-item">
+                <div class="quest-info">
+                    <div class="quest-name">Carrera / Trote (Running)</div>
+                    <div style="font-size: 0.85rem; color: #aaa;"><span id="count-running">0</span> / 10 Km</div>
+                    <div class="progress-container">
+                        <div class="progress-bar" id="bar-running"></div>
+                    </div>
+                </div>
+                <button class="btn-count" onclick="increment('running', 1)">+1 Km</button>
+            </div>
+        </div>
+
+        <div class="stats-section">
+            <div class="quest-title">ESTADÍSTICAS DEL JUGADOR</div>
+            <div class="points-available" id="points-display" style="display: none;">
+                PUNTOS DE ESTADÍSTICA DISPONIBLES: <span id="stat-points">0</span>
+            </div>
+            
+            <div class="stats-grid">
+                <div class="stat-box">
+                    <span>FUERZA (STR)</span>
+                    <div class="stat-value-container">
+                        <span id="stat-str" style="color: var(--system-cyan);">10</span>
+                        <button class="btn-plus" id="btn-str" onclick="allocatePoint('str')">+</button>
+                    </div>
+                </div>
+                <div class="stat-box">
+                    <span>AGILIDAD (AGI)</span>
+                    <div class="stat-value-container">
+                        <span id="stat-agi" style="color: var(--system-cyan);">10</span>
+                        <button class="btn-plus" id="btn-agi" onclick="allocatePoint('agi')">+</button>
+                    </div>
+                </div>
+                <div class="stat-box">
+                    <span>VITALIDAD (VIT)</span>
+                    <div class="stat-value-container">
+                        <span id="stat-vit" style="color: var(--system-cyan);">10</span>
+                        <button class="btn-plus" id="btn-vit" onclick="allocatePoint('vit')">+</button>
+                    </div>
+                </div>
+                <div class="stat-box">
+                    <span>INTELIGENCIA (INT)</span>
+                    <div class="stat-value-container">
+                        <span id="stat-int" style="color: var(--system-cyan);">10</span>
+                        <button class="btn-plus" id="btn-int" onclick="allocatePoint('int')">+</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="dev-controls">
+            <button class="btn-dev" onclick="resetDaily()">Siguiente Día (Reset)</button>
+            <button class="btn-dev" onclick="triggerPenalty()">Simular Zona de Penalización</button>
         </div>
     </div>
 
     <script>
-        // Lógica de la Aplicación
-        const form = document.getElementById('finance-form');
-        const descriptionInput = document.getElementById('description');
-        const amountInput = document.getElementById('amount');
-        const typeInput = document.getElementById('type');
-        const transactionList = document.getElementById('transaction-list');
-        
-        const totalBalance = document.getElementById('total-balance');
-        const totalIncome = document.getElementById('total-income');
-        const totalExpense = document.getElementById('total-expense');
+        // Estado del Sistema (Guardado local automático)
+        let state = {
+            level: 1,
+            points: 0,
+            stats: { str: 10, agi: 10, vit: 10, int: 10 },
+            progress: { pushups: 0, situps: 0, squats: 0, running: 0 },
+            questCompleted: false
+        };
 
-        // Cargar datos guardados en el navegador (Local Storage)
-        let transactions = JSON.parse(localStorage.getItem('transactions')) || [];
+        const targets = { pushups: 100, situps: 100, squats: 100, running: 10 };
 
-        function updateLocalStorage() {
-            localStorage.setItem('transactions', JSON.stringify(transactions));
+        // Cargar datos si existen
+        if (localStorage.getItem('soloLevelingWorkout')) {
+            state = JSON.parse(localStorage.getItem('soloLevelingWorkout'));
         }
 
-        // Fórmulas de cálculo y actualización de la interfaz
-        function updateDashboard() {
-            const amounts = transactions.map(t => t.type === 'ingreso' ? t.amount : -t.amount);
+        function saveState() {
+            localStorage.setItem('soloLevelingWorkout', JSON.stringify(state));
+        }
+
+        // Actualizar la Interfaz Gráfica
+        function updateUI() {
+            document.getElementById('player-level').innerText = state.level;
+            document.getElementById('stat-str').innerText = state.stats.str;
+            document.getElementById('stat-agi').innerText = state.stats.agi;
+            document.getElementById('stat-vit').innerText = state.stats.vit;
+            document.getElementById('stat-int').innerText = state.stats.int;
+
+            // Actualizar contadores y barras
+            for (let key in targets) {
+                document.getElementById(`count-${key}`).innerText = state.progress[key];
+                let percentage = (state.progress[key] / targets[key]) * 100;
+                if (percentage > 100) percentage = 100;
+                document.getElementById(`bar-${key}`).style.width = `${percentage}%`;
+            }
+
+            // Gestionar puntos asignables
+            if (state.points > 0) {
+                document.getElementById('points-display').style.display = 'block';
+                document.getElementById('stat-points').innerText = state.points;
+                document.querySelectorAll('.btn-plus').forEach(b => b.style.visibility = 'visible');
+            } else {
+                document.getElementById('points-display').style.display = 'none';
+                document.querySelectorAll('.btn-plus').forEach(b => b.style.visibility = 'hidden');
+            }
+
+            // Verificar si completó todo
+            checkQuestCompletion();
+        }
+
+        // Incrementar ejercicios
+        function increment(exercise, amount) {
+            if (state.progress[exercise] < targets[exercise]) {
+                state.progress[exercise] += amount;
+                if (state.progress[exercise] > targets[exercise]) {
+                    state.progress[exercise] = targets[exercise];
+                }
+                saveState();
+                updateUI();
+            }
+        }
+
+        // Asignar puntos ganados
+        function allocatePoint(stat) {
+            if (state.points > 0) {
+                state.stats[stat]++;
+                state.points--;
+                saveState();
+                updateUI();
+            }
+        }
+
+        // Validar si la misión diaria se completó
+        function checkQuestCompletion() {
+            let allDone = true;
+            for (let key in targets) {
+                if (state.progress[key] < targets[key]) {
+                    allDone = false;
+                }
+            }
+
+            const statusText = document.getElementById('quest-status-text');
+            if (allDone && !state.questCompleted) {
+                state.questCompleted = true;
+                state.level++;
+                state.points += 3; // 3 puntos de habilidad por subir de nivel
+                saveState();
+                showNotification('¡MISIÓN COMPLETADA! RECOMPENSAS ADQUIRIDAS: LEVEL UP + PUNTOS DE STAT.', 'success');
+                statusText.innerText = 'COMPLETADA';
+                statusText.style.color = 'var(--system-cyan)';
+            } else if (allDone) {
+                statusText.innerText = 'COMPLETADA';
+                statusText.style.color = 'var(--system-cyan)';
+            } else {
+                statusText.innerText = 'EN PROGRESO';
+                statusText.style.color = '#ffb703';
+            }
+        }
+
+        // Mostrar alertas flotantes estilo Sistema
+        function showNotification(text, type) {
+            const notif = document.getElementById('system-notification');
+            notif.innerText = text;
+            notif.className = 'notification'; // reset
             
-            // Cálculo del Balance Neto: B = Total Ingresos - Total Gastos
-            const total = amounts.reduce((acc, item) => (acc += item), 0).toFixed(2);
-            
-            // Filtrar y sumar ingresos
-            const income = amounts
-                .filter(item => item > 0)
-                .reduce((acc, item) => (acc += item), 0).toFixed(2);
+            if (type === 'success') notif.classList.add('notif-success', 'active');
+            if (type === 'danger') notif.classList.add('notif-danger', 'active');
 
-            // Filtrar y sumar gastos
-            const expense = (amounts
-                .filter(item => item < 0)
-                .reduce((acc, item) => (acc += item), 0) * -1).toFixed(2);
-
-            // Renderizar en pantalla
-            totalBalance.innerText = `$${total}`;
-            totalIncome.innerText = `$${income}`;
-            totalExpense.innerText = `$${expense}`;
+            setTimeout(() => {
+                notif.classList.remove('active');
+            }, 5000);
         }
 
-        // Renderizar la lista de transacciones
-        function renderTransactions() {
-            transactionList.innerHTML = '';
-            
-            transactions.forEach(t => {
-                const li = document.createElement('li');
-                li.classList.add('transaction-item', t.type);
-                
-                const sign = t.type === 'ingreso' ? '+' : '-';
-                
-                li.innerHTML = `
-                    <div class="trans-info">
-                        <p>${t.description}</p>
-                        <span>${t.date}</span>
-                    </div>
-                    <div>
-                        <span class="trans-amount">${sign}$${t.amount.toFixed(2)}</span>
-                        <button class="delete-btn" onclick="deleteTransaction(${t.id})">&times;</button>
-                    </div>
-                `;
-                
-                transactionList.appendChild(li);
-            });
+        // Simular Cambio de Día (Reset de ejercicios)
+        function resetDaily() {
+            // Si no completó la misión y decide forzar el cambio de día sin entrenar:
+            let allDone = true;
+            for (let key in targets) {
+                if (state.progress[key] < targets[key]) allDone = false;
+            }
+
+            if (!allDone && !state.questCompleted) {
+                triggerPenalty();
+                return;
+            }
+
+            state.progress = { pushups: 0, situps: 0, squats: 0, running: 0 };
+            state.questCompleted = false;
+            saveState();
+            updateUI();
+            showNotification('HA LLEGADO UNA NUEVA MISIÓN DIARIA.', 'success');
         }
 
-        // Agregar movimiento
-        form.addEventListener('submit', (e) => {
-            e.preventDefault();
-
-            const transaction = {
-                id: Date.now(),
-                description: descriptionInput.value,
-                amount: parseFloat(amountInput.value),
-                type: typeInput.value,
-                date: new Date().toLocaleDateString()
-            };
-
-            transactions.push(transaction);
-            init();
-            
-            // Resetear formulario
-            descriptionInput.value = '';
-            amountInput.value = '';
-        });
-
-        // Eliminar movimiento
-        window.deleteTransaction = function(id) {
-            transactions = transactions.filter(t => t.id !== id);
-            init();
+        // Simular Zona de Penalización
+        function triggerPenalty() {
+            showNotification('ADVERTENCIA: NO SE COMPLETÓ LA MISIÓN DIARIA. SE HA ACTIVADO LA ZONA DE PENALIZACIÓN POR 4 HORAS.', 'danger');
+            state.progress = { pushups: 0, situps: 0, squats: 0, running: 0 };
+            state.questCompleted = false;
+            saveState();
+            updateUI();
         }
 
-        // Inicializador
-        function init() {
-            updateLocalStorage();
-            renderTransactions();
-            updateDashboard();
-        }
-
-        init();
+        // Inicializar
+        updateUI();
     </script>
 </body>
 </html>
